@@ -1,0 +1,16 @@
+<div class="settlement-pending-container">
+    <h2>Settlement Pending</h2>
+
+    <div class="page-data" *ngIf="pageData && Object.keys(pageData).length > 0">
+        <h3>Page Data from Session Storage:</h3>
+        <div class="data-grid">
+            <div class="data-item" *ngFor="let key of Object.keys(pageData)">
+                <strong>{{ key }}:</strong> {{ pageData[key] }}
+            </div>
+        </div>
+    </div>
+
+    <div class="no-data" *ngIf="!pageData || Object.keys(pageData).length === 0">
+        <p>No data available in session storage.</p>
+    </div>
+</div>
